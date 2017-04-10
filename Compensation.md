@@ -1,9 +1,36 @@
 # Examples for Modelling Process Steps with Compensation
 
-## Light Intensity
+## Prerequisites
 
-Light Intensity should be above 700 lux within five seconds after the goal was send to the FBS
+Set the _Feedback-Service URI_ and the _Context URI_ in the _server.conf_.
+Be sure that FBS has been started and a context was imported.
 
+```
+################################################
+# Settings for Feedbackservice and Mape-K      #
+################################################
+contextUri = http://localhost:9000/contexts/0
+feedbackServiceUri = http://localhost:9000
+```
+## Finished Compensation
+
+After the Compensation in the FBS has finished, it will send the ExecutionFlags back to PROtEUS.
+
+The Flags are:
++ HasBeenSatisfied
+
+    TODO description
++ HasBeenFinished
+
+    TODO description
+
+## Examples
+
+### Light Intensity
+
+Light Intensity should be above 700 lux within five seconds after the goal was send to the FBS.
+
+****GOAL:****
 ```json    
 {  
    "name":"enough light for cooking2",
