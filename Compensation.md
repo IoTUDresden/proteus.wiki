@@ -3,7 +3,7 @@
 ## Prerequisites
 
 + Set the _Feedback-Service URI_ and the _Context URI_ in the _server.conf_.
-+ Be sure that FBS has been started and a context was imported.
++ Be sure that FBS has been started and a context was imported. For more infos visit the [FBS](https://github.com/IoTUDresden/feedback-service).
 + Checkout the [Cypher Manual](https://neo4j.com/docs/developer-manual/current/cypher/functions/) for  a better understanding 
 
 ```
