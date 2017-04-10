@@ -13,6 +13,14 @@
 contextUri = http://localhost:9000/contexts/0
 feedbackServiceUri = http://localhost:9000
 ```
+
+## Querying With Parameters
+It is possible to use some instance informations in the Cypher query. See the list below for supported values.
+
+Example: _$pid_ lets you use the instance id of a process within the cypher query.
+
++ Process Instance ID (_$pid_)
+
 ## Finished Compensation
 
 After the Compensation in the FBS has finished, it will send the ExecutionFlags back to PROtEUS.
