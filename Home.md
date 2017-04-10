@@ -1,4 +1,4 @@
 Welcome to the proteus wiki!
 
 + Modelling Examples
-    + Compensation
+    + [Compensation](https://github.com/IoTUDresden/proteus/wiki/Compensation)
