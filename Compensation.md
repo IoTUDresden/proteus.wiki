@@ -17,9 +17,9 @@ FEEDBACK_SERVICE_URI = http://localhost:9000
 ## Querying With Parameters
 It is possible to use some instance informations in the Cypher query. See the list below for supported values.
 
-Example: _$pid_ lets you use the instance id of a process within the cypher query.
+Example: `{piid}` lets you use the instance id of a process within the cypher query.
 
-+ Process Instance ID (_$pid_)
++ Process Instance ID `{piid}`
 
 ## Finished Compensation
 
@@ -56,6 +56,34 @@ Light Intensity should be above 700 lux within five seconds after the goal was s
             "MATCH (state)-[:hasStateValue]->(value)",
             "WHERE toFloat(value.realStateValue) > 0",
             "RETURN avg(toFloat(value.realStateValue)) AS lightIntensity, head(collect(id(state))) AS stateId"
+         ]
+      }
+   ]
+}
+```
+
+### Process Compensation
+
+The process with the given instance id (retrieved via the parameter `{piid}`) should be executed within 10 seconds. If the process was not finished within this time, the feedback-service will assign the process to another peer and then wait 20 seconds till it has finished or not. Assuming the second peer is also failing, the process will be distributed to another peer (if available) and so on...
+
+Note: The `CASE` statements are necessary because the the process context is created dynamically and it is possible that the process is not available when the feedback loop is executed in the beginning. This will raise an exception in the feedback-service.   
+Also note that the context expression should return only one row. Returning more than one row will also lead to an exception in the feedback-service.
+
+****GOAL:****
+```json
+{  
+   "name":"process executed",
+   "objectives":[  
+      {  
+         "name":"process executed within 10 seconds",
+         "satisfiedExpression":"#state == 'executed'",
+         "compensateExpression":"#objective.created.isBefore(#now.minusSeconds(10)) && #lastCommandSendBefore(#objective, 20)",
+         "testNodeIdExpression":"#nodeId",
+         "contextExpressions":[  
+            "OPTIONAL MATCH (n:NeoProcess {processId:{piid}})",
+            "RETURN",
+            "CASE WHEN n IS NOT NULL THEN n.state ELSE 'unknown' END AS state,",
+            "CASE WHEN n IS NOT NULL THEN id(n) ELSE 0 END AS nodeId"
          ]
       }
    ]
