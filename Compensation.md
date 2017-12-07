@@ -89,3 +89,34 @@ Also note that the context expression should return only one row. Returning more
    ]
 }
 ```
+
+### Robot Battery Compensation
+
+A more complex scenario. The feeback-service will track the battery status for the robot which is moving. If the battery gets too low (assuming the robot will not reach his destination), another robot will start to move. This example assumes, that all robots are know by its name.
+
+****GOAL:****
+```json
+{  
+   "name":"move turtle with enough battery power",
+   "objectives":[  
+      {  
+         "name":"enough power on current executing turtle",
+         "satisfiedExpression":"#state == 'executed'",
+         "compensateExpression":"#batteryValue < 50 && #lastCommandSendBefore(#objective, 5)",
+         "testNodeIdExpression":"#nodeId",
+         "contextExpressions":[  
+            "OPTIONAL MATCH (process:NeoProcess {processId: {piid}}) ",
+            "OPTIONAL MATCH (peer1:NeoPeer {name: 'turtlebot2-X201EP'})-[:HAS_METRIC]->(metric1:NeoPeerMetric) ",
+            "OPTIONAL MATCH (peer2:NeoPeer {name: 'tb-Satellite-R630'})-[:HAS_METRIC]->(metric2:NeoPeerMetric) ",
+            "OPTIONAL MATCH (process)<-[:REMOTE_FOR]-(remote:NeoProcess)-[runsOn2:RUNS_ON]->(peer2) ",
+            "WITH process, remote, ",
+            "CASE WHEN runsOn2 IS NOT NULL THEN peer2 ELSE peer1 END AS peer, ",
+            "CASE WHEN process IS NOT NULL THEN id(process) ELSE 0 END AS nodeId, ",
+            "CASE WHEN runsOn2 IS NOT NULL THEN metric2 ELSE metric1 END AS metric ",
+            "RETURN remote.state AS state, peer, nodeId, ",
+            "CASE WHEN metric IS NOT NULL AND metric.hasBattery THEN metric.batteryValue ELSE 100 END AS batteryValue"
+         ]
+      }
+   ]
+}
+```
