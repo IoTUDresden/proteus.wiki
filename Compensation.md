@@ -10,8 +10,8 @@
 ################################################
 # Settings for Feedbackservice and Mape-K      #
 ################################################
-contextUri = http://localhost:9000/contexts/0
-feedbackServiceUri = http://localhost:9000
+FEEDBACK_CONTEXT_URI = http://localhost:9000/contexts/0
+FEEDBACK_SERVICE_URI = http://localhost:9000
 ```
 
 ## Querying With Parameters
