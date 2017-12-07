@@ -120,3 +120,30 @@ A more complex scenario. The feeback-service will track the battery status for t
    ]
 }
 ```
+
+### Robot Reached Position
+
+In this example, we take use of the flags `HasBeenSatisfied` and `HasBeenFinished` given by the feedback-service.
+The feedback-service will not know, how to compensate a false position of the robot. So the compensation has to be modeled within the process itself. If the value in `HasBeenSatisfied` is false, we know that the robot does not reached its position after finishing moving and we will just execute the moving command again to the same robot. 
+
+****GOAL:****
+```json
+{  
+   "name":"Robot Position",
+   "objectives":[  
+      {  
+         "name":"robot reached the desired position",
+         "satisfiedExpression":"#robotReachedPosition(#position, 5.8D , 13.0D , 3.1D) == true",
+         "compensateExpression":"#movement.contains('ARRIVED')",
+         "testNodeIdExpression":"#stateId",
+         "contextExpressions":[  
+            "MATCH(posNode {name: 'State_proteus_turtle_simplePosition_1'})",
+            "MATCH(posNode)-[:hasStateValue]-(posValue)",
+            "MATCH(moveNode {name: 'State_proteus_turtle_movement_1'})",
+            "MATCH(moveNode)-[:hasStateValue]-(moveValue)",
+            "RETURN id(posNode) as stateId, posValue.realStateValue as position, moveValue.realStateValue as movement"
+         ]
+      }
+   ]
+}
+``` 
