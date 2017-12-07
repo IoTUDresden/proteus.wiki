@@ -1,5 +1,10 @@
 # Vicci Runtime
 
++ Download the latest runtime from [Releases](https://github.com/IoTUDresden/proteus/releases).   
+Depending on your OS either run `vicci-runtime.bat` or `vicci-runtime.sh`. Configuration is done in the `server.conf` file.
++ If you want to run the runtime in a container environment (like Docker), you can start the runtime with: `vicci-runtime -container`.   
+All config settings can now be defined as environment variables. See the [Docker example](#simple-docker-example).
+
 ## Configuration
 
 + `PROTEUS_WAMP_PORT`
@@ -11,27 +16,32 @@
 
    Defines the namespace for the WAMP connection.   
    Default: `vicciWs`
+
 + `PROTEUS_WAMP_REALM_NAME`
 
    Default: `vicciRealm`
-+ `PROTEUS_LOG_LEVEL`
+
++ `PROTEUS_LOG_LEVEL`  (optional)
 
    Defines the log level.
    Default: `debug`
-+ `PROTEUS_DEVICES`
+
++ `PROTEUS_DEVICES`  (optional)
 
    List devices, which are connected to the peer, separated by `,`.
    Leave empty or comment out, if no devices connected, or controlled by this peer.    
    Example: `PROTEUS_DEVICES = proteus_turtle_move_1, homematic_dimmer_dimmer_1, homematic_keymatic_keymatic_1`
 
-+ `PROTEUS_SUPER_PEER_IP`
++ `PROTEUS_SUPER_PEER_IP`  (optional)
 
    The runtime will act as a peer if the ip to a SuperPeer   
    is set. Comment out or delete to let the runtime act      
-   as SuperPeer.      
+   as SuperPeer.
+
 + `PROTEUS_IP_FILTER`
 
-   This is used to check for the correct (local) IP address, since "Inet4Address.getLocalHost().getHostAddress()" may return the wrong address, cause the host can have more than one network interface.                                  
+   This is used to check for the correct (local) IP address, since "Inet4Address.getLocalHost().getHostAddress()" may
+   return the wrong address, cause the host can have more than one network interface.                                  
                                                                 
    The filter will be used like the following:                  
     ```java                                                            
@@ -39,22 +49,43 @@
     candidate.startsWith(ipFilter);  
     ```	
    	                                                            
-   An example for a local address filter would be `192.168`   
-+ `OPENHAB_URI`
+   An example for a local address filter would be `192.168`
+ 
++ `OPENHAB_URI` (optional)
 
-   TODO
-+ `ELASTICSEARCH_HOST`
+   OpenHAB Remote Address.
 
-   TODO
-+ `START_CEP_ENGINE`
++ `ELASTICSEARCH_HOST` (optional)
 
-   TODO
-+ `FEEDBACK_CONTEXT_URI`
+   Elasticsearch Metrics Reporting:   
+   Docker Network used. Default Lab settings: `172.17.0.1:9200`   
+   Also be sure to set the same date on elasticSearch host and on vicci runtime host.
 
-   TODO
-+ `DEPLOY_EXISTING_PROCESSMODELS`
++ `START_CEP_ENGINE` (optional)
 
-   TODO
+   Event processing.                                     
+   If enabled, events can be received from openhab (if enabled) and are pushed to
+   eventprocessing, which can trigger process for certain rules.
+
++ `DEPLOY_EXISTING_PROCESSMODELS` (optional)
+
+   If set to false, existing model files will be removed from server at startup.   
+   If set to true, exisiting model files will be deployed at startup (not implemented yet).   
+   Note: If set to true, existing model files will not be overidden by processes which are newer and have the same process 
+   id. This can lead to unexpected behavior.   
+   Default: `false`
+
++ `FEEDBACK_CONTEXT_URI` (optional)
+
+   Sets the context URI for the [Feedback-Service Context](https://github.com/IoTUDresden/feedback-service).
+   If no context is set, [Compensation](https://github.com/IoTUDresden/proteus/wiki/Compensation) will not work.   
+   Example: `FEEDBACK_CONTEXT_URI = http://localhost:9000/contexts/2048`
+
++ `FEEDBACK_SERVICE_URI` (optional)
+
+   Sets the URI for the the [Feedback-Service](https://github.com/IoTUDresden/feedback-service).
+   If no URI is set, [Compensation](https://github.com/IoTUDresden/proteus/wiki/Compensation) will not work.   
+   Example: `FEEDBACK_CONTEXT_URI = http://localhost:9000`
 
 # Docker Image
 
@@ -67,6 +98,7 @@ Docker will pull the image from the Docker Hub and start it. PROtEUS should now 
 
 For more information about the environment variables, see the details under [Vicci Runtime](#configuration).
 
+## Simple Docker Example
 ```
 version: '2'
 
