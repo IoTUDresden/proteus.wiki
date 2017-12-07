@@ -28,10 +28,12 @@ After the Compensation in the FBS has finished, it will send the ExecutionFlags 
 The Flags are:
 + HasBeenSatisfied
 
-    TODO description
+   `true` if the `satisfiedExpression` returns true.
+
 + HasBeenFinished
 
-    TODO description
+   `true` if the compensation was finished without error. Note: this will return also true, if the given goal could not 
+   be reached.
 
 ## Examples
 
