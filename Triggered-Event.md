@@ -72,7 +72,8 @@ select * from SensorEvent where value = 'ON' and deviceUid like 'homematic_gong_
 If the light intensity exceeds given ranges.
 
 ```epl
-select value from SensorEvent where device.uid = 'tinkerforge_ambientLight_ambientLight_1' and (  cast(value?, double) < 650 or cast(value?, double)  > 750 )
+select value from SensorEvent where device.uid = 'tinkerforge_ambientLight_ambientLight_1' 
+  and (  cast(value?, double) < 650 or cast(value?, double)  > 750 )
 ```  
 
 
