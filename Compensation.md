@@ -15,7 +15,7 @@ FEEDBACK_SERVICE_URI = http://localhost:9000
 ```
 
 ## Querying With Parameters
-It is possible to use some instance informations in the Cypher query. See the list below for supported values.
+It is possible to use some instance information in the Cypher query. See the list below for supported values.
 
 Example: `{piid}` lets you use the instance id of a process within the cypher query.
 
@@ -24,6 +24,7 @@ Example: `{piid}` lets you use the instance id of a process within the cypher qu
 ## Finished Compensation
 
 After the Compensation in the FBS has finished, it will send the ExecutionFlags back to PROtEUS.
+To use these flags in the process modeling, just define a BooleanDataType with the name of the flag (e.g. HasBeenSatisfied) on the endport of the process.
 
 The Flags are:
 + HasBeenSatisfied
