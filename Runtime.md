@@ -26,6 +26,11 @@ All config settings can now be defined as environment variables. See the [Docker
    Defines the log level.
    Default: `debug`
 
++ `PROTEUS_HTTP_PORT` (otional)
+
+   The port for the HTTP/REST interface of proteus.
+   Default: `8082`
+
 + `PROTEUS_DEVICES`  (optional)
 
    List devices, which are connected to the peer, separated by `,`.
