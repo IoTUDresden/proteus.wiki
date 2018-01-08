@@ -14,9 +14,10 @@ If you want to receive updates or statechanges, read the [SSE](#sse-(server-sent
 # SSE (Server Sent Events)
 [SSE](https://en.wikipedia.org/wiki/Server-sent_events) allows you to receive updates from the engine, such as `StateChangeMessages` or `EngineUpdates`.
 
+For debug purposes you can also enter the addresses below in your browser.
+
 ## StateChanges
 When process execution state changes (e.g. from `executing` to `executed`).
-For debug purposes you can also enter the addresses below in your browser.
 
 * `http://<proteus-host>:<port>/events/statechanges`  
  
