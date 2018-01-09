@@ -45,7 +45,7 @@ A simple `mvn package` within the root directory will build the Editor, Runtime,
 [![Build Status](https://travis-ci.org/IoTUDresden/proteus.svg?branch=master)](https://travis-ci.org/IoTUDresden/proteus)
 
 We are using [Travis CI](https://travis-ci.org/IoTUDresden/proteus) for building and deploying most of the PROtEUS parts.   
-Note: Deployment is only triggered if something is pushed to the master branch. On every other branch, deployment is ignored but the build by Travis is triggered.
+Note: Deployment is only triggered if something is pushed to the `master` branch AND a tag is given. On every other branch, deployment is ignored but the build by Travis is triggered.
 
 If you push something to the Github Repo and dont want Travis to get triggered, just include `[ci skip]` in your commit message. For example you want to edit the Readme.MD without build and deploy a new version.
 
